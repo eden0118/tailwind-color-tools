@@ -81,11 +81,13 @@ src/
 │   └── ToastContext.tsx           # 全局 Toast 系統
 ├── hooks/
 │   ├── useColorInput.ts           # 顏色輸入邏輯
+│   ├── useCopyFeedback.ts         # 剪貼簿與複製結果
 │   ├── useToast.ts                # Toast 狀態管理
 │   ├── useSEO.ts                  # SEO 元資料管理
 │   └── useAnalytics.ts            # 分析追蹤
 ├── utils/
-│   └── colorUtils.ts              # 顏色轉換與匹配
+│   ├── colorUtils.ts              # 色碼解析與格式轉換
+│   └── tailwindPalette.ts         # 色票查詢、分組與相似度排序
 ├── constants/
 │   ├── colors.ts                  # Tailwind 調色盤資料
 │   └── index.ts
@@ -123,7 +125,7 @@ src/
 當你複製任何顏色格式時：
 
 - **圖示動畫**：剪貼簿圖示變為勾選標記
-- **Toast 通知**：確認訊息在畫面中央顯示
+- **Toast 通知**：在畫面中央回報複製成功或失敗
 - **自動關閉**：通知在 2 秒後自動消失
 
 ## 🔧 技術亮點
@@ -198,27 +200,33 @@ oklch(73.4% 0.181 149.3)
 
 ## 🔧 開發
 
+### 驗證
+
+執行 `npm test` 驗證色碼解析、相似色排序與色票搜尋。瀏覽器驗證需先啟動 `npm run dev`，另開終端機執行以下指令。
+
+```bash
+python -m pip install playwright
+python -m playwright install chromium
+python verification/verify.py
+```
+
 ### 使用 Hooks
 
 #### useColorInput Hook
+
+這個 Hook 也會回傳解析後的顏色及最接近的色票。
 
 ```typescript
 import { useColorInput } from '@/hooks';
 
 const MyComponent = () => {
-  const {
-    hexInput,
-    rgbInput,
-    oklchInput,
-    parsedColor,
-    matches,
-    setHexInput,
-    setRgbInput,
-    setOklchInput,
-  } = useColorInput('#3cc766');
+  const { fields, setInput } = useColorInput();
 
   return (
-    // 你的元件 JSX
+    <input
+      value={fields.hex}
+      onChange={(event) => setInput('hex', event.target.value)}
+    />
   );
 };
 ```

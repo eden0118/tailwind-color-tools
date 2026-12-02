@@ -13,7 +13,7 @@ import { SUGGESTION_LIMIT } from '@/constants';
  * - Allow selection of color by clicking on color card
  */
 interface SuggestionsViewProps {
-  suggestions: TailwindColor[];
+  suggestions: readonly TailwindColor[];
   onSelect: (value: string) => void;
 }
 

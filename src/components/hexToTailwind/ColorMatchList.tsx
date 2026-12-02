@@ -32,7 +32,12 @@ const ColorMatchList = memo<ColorMatchListProps>(({ matches }) => (
           style={{ animationDelay: `${index * 100}ms` }}
         >
           {/* Highlight first match as closest */}
-          <ColorCard color={match} isClosest={index === 0} />
+          <ColorCard
+            color={match}
+            className={match.class}
+            distance={match.distance}
+            isClosest={index === 0}
+          />
         </div>
       ))}
     </div>

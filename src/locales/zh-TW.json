@@ -35,6 +35,7 @@
     "deviation": "偏差值",
     "copy": "複製 {{type}}",
     "copied": "已複製",
+    "copyFailed": "複製失敗",
     "clear": "清除",
     "close": "關閉"
   },
