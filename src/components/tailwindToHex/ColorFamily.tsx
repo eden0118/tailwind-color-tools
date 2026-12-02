@@ -14,7 +14,7 @@ import { TailwindColor } from '@/types';
 
 interface ColorFamilyProps {
   name: string;
-  colors: TailwindColor[];
+  colors: readonly TailwindColor[];
   onSelectColor: (colorClass: string) => void;
 }
 

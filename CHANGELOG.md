@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Added unit tests and expanded the browser verification to cover conversion, search, and clipboard results.
 - **Toast Notification System** - Added visual feedback when copying colors
   - Global Toast provider for consistent notifications across the app
   - Toast component displays in center of screen with smooth animations
@@ -20,6 +21,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Unified case, whitespace, and Tailwind utility prefix handling for palette search.
+- Separated color parsing from palette lookup and ranking without changing the palette or RGB distance metric.
+- Report clipboard success only after a successful write and show an error when the browser denies access.
 - Enhanced `ColorCard` component to show Toast notifications on copy
 - Updated copy feedback to combine icon animation + toast message
 - Improved user experience with more prominent copy success indication

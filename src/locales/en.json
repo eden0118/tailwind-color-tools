@@ -35,6 +35,7 @@
     "deviation": "Deviation",
     "copy": "Copy {{type}}",
     "copied": "Copied",
+    "copyFailed": "Copy failed",
     "clear": "Clear",
     "close": "Close"
   },

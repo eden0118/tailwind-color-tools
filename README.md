@@ -81,11 +81,13 @@ src/
 │   └── ToastContext.tsx           # Global Toast system
 ├── hooks/
 │   ├── useColorInput.ts           # Color input logic
+│   ├── useCopyFeedback.ts         # Clipboard results and feedback
 │   ├── useToast.ts                # Toast state management
 │   ├── useSEO.ts                  # SEO meta management
 │   └── useAnalytics.ts            # Analytics tracking
 ├── utils/
-│   └── colorUtils.ts              # Color conversion & matching
+│   ├── colorUtils.ts              # Color parsing and conversion
+│   └── tailwindPalette.ts         # Palette search, grouping, and ranking
 ├── constants/
 │   ├── colors.ts                  # Tailwind palette data
 │   └── index.ts
@@ -123,7 +125,7 @@ src/
 When you copy any color format:
 
 - **Icon Animation**: Clipboard icon transforms to checkmark
-- **Toast Notification**: Visual confirmation appears center-screen
+- **Toast Notification**: A message in the center of the screen reports success or failure
 - **Auto-dismiss**: Notification automatically closes after 2 seconds
 
 ## 🔧 Technical Highlights
@@ -198,27 +200,33 @@ oklch(73.4% 0.181 149.3)
 
 ## 🔧 Development
 
+### Verification
+
+Run `npm test` for color parsing, ranking, and palette search. Start `npm run dev` before running these browser checks from another terminal.
+
+```bash
+python -m pip install playwright
+python -m playwright install chromium
+python verification/verify.py
+```
+
 ### Using Hooks
 
 #### useColorInput Hook
+
+The hook also returns the parsed color and its nearest matches.
 
 ```typescript
 import { useColorInput } from '@/hooks';
 
 const MyComponent = () => {
-  const {
-    hexInput,
-    rgbInput,
-    oklchInput,
-    parsedColor,
-    matches,
-    setHexInput,
-    setRgbInput,
-    setOklchInput,
-  } = useColorInput('#3cc766');
+  const { fields, setInput } = useColorInput();
 
   return (
-    // Your component JSX
+    <input
+      value={fields.hex}
+      onChange={(event) => setInput('hex', event.target.value)}
+    />
   );
 };
 ```

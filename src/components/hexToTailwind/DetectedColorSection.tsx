@@ -11,10 +11,10 @@ import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 import ColorCard from '@/components/ColorCard';
 import SectionDivider from './SectionDivider';
-import { TailwindColor } from '@/types';
+import type { ColorValue } from '@/types';
 
 interface DetectedColorSectionProps {
-  color: TailwindColor;
+  color: ColorValue;
 }
 
 // Display the detected color with visual divider

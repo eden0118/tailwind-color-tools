@@ -10,11 +10,11 @@
  */
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { TailwindColor } from '@/types';
+import type { ColorGroups } from '@/utils/tailwindPalette';
 import ColorFamily from './ColorFamily';
 
 interface PaletteViewProps {
-  colorGroups: Record<string, TailwindColor[]>;
+  colorGroups: ColorGroups;
   onSelectColor: (colorClass: string) => void;
 }
 

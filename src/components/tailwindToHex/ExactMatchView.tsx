@@ -21,7 +21,7 @@ const ExactMatchView = memo<ExactMatchViewProps>(({ match }) => (
     {/* Section header */}
     <h2 className="text-muted mb-3 text-sm font-semibold tracking-wider uppercase">Exact Match</h2>
     {/* Color card displaying the matched Tailwind color */}
-    <ColorCard color={match} />
+    <ColorCard color={match} className={match.class} />
   </div>
 ));
 

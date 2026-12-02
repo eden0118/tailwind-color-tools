@@ -15,7 +15,6 @@ import DetectedColorSection from './hexToTailwind/DetectedColorSection';
 import ColorMatchList from './hexToTailwind/ColorMatchList';
 import ArrowDownIcon from './hexToTailwind/ArrowDownIcon';
 import ColorInput from './ColorInput';
-import { DEFAULT_COLOR } from '@/constants';
 
 // ============================================================================
 // HexToTailwind Component - Hex 轉 Tailwind 顏色轉換頁面
@@ -27,16 +26,7 @@ const HexToTailwind = memo(() => {
   // Initialize SEO for this page
   useSEO(getPageSEO('codeToClass'));
 
-  const {
-    hexInput,
-    rgbInput,
-    oklchInput,
-    parsedColor,
-    matches,
-    setHexInput,
-    setRgbInput,
-    setOklchInput,
-  } = useColorInput(DEFAULT_COLOR);
+  const { fields, color, matches, setInput } = useColorInput();
 
   return (
     <div className="space-y-8">
@@ -46,32 +36,32 @@ const HexToTailwind = memo(() => {
       <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
         <ColorInput
           label={t('hexToTailwind.label.hex')}
-          value={hexInput}
-          onChange={setHexInput}
+          value={fields.hex}
+          onChange={(value) => setInput('hex', value)}
           placeholder={t('hexToTailwind.placeholder.hex')}
           accentColor="hex"
         />
 
         <ColorInput
           label={t('hexToTailwind.label.rgb')}
-          value={rgbInput}
-          onChange={setRgbInput}
+          value={fields.rgb}
+          onChange={(value) => setInput('rgb', value)}
           placeholder={t('hexToTailwind.placeholder.rgb')}
           accentColor="rgb"
         />
 
         <ColorInput
           label={t('hexToTailwind.label.oklch')}
-          value={oklchInput}
-          onChange={setOklchInput}
+          value={fields.oklch}
+          onChange={(value) => setInput('oklch', value)}
           placeholder={t('hexToTailwind.placeholder.oklch')}
           accentColor="oklch"
         />
       </div>
 
-      {parsedColor && (
+      {color && (
         <div className="animate-in fade-in slide-in-from-bottom-2 space-y-6 duration-500">
-          <DetectedColorSection color={parsedColor} />
+          <DetectedColorSection color={color} />
           <ArrowDownIcon />
           {matches.length > 0 && <ColorMatchList matches={matches} />}
         </div>
